@@ -5,11 +5,12 @@ from datetime import datetime
 
 SEED = 0
 
-DATA_DIR = Path("/cephyr/users/maye/Vera/data/AWS/")
-#DATA_DIR = Path("/home/eleanor/Documents/Research/PHD/DataStorage/AWS/")
+#DATA_DIR = Path("/cephyr/users/maye/Vera/data/AWS/")
+DATA_DIR = Path("/home/eleanor/Documents/Research/PHD/DataStorage/AWS/for_cloud_filtering/training_splits/")
 
 # Where trained models/scalers go
 MODEL_DIR = Path("/cephyr/users/maye/Vera/data/models/cloud_signal/")
+REGRESSION_MODEL_DIR = Path("/home/eleanor/Documents/Research/PHD/DataStorage/AWS/for_cloud_filtering/models/regression/")
 
 today = datetime.today().strftime("%Y%m%d")
 MODEL_TEMPLATE   = MODEL_DIR / "MRNN_AWS_cloudsignal_{tag}_{today}.pt"
@@ -18,6 +19,8 @@ SCALER_TEMPLATE  = MODEL_DIR / "MRNN_AWS_cloudsignal_scalers_{tag}_{today}.pkl"
 AWS_TRAINING_SET = DATA_DIR / "aws_database_2026-02-27_training.nc"
 AWS_VALIDATION_SET = DATA_DIR / "aws_database_2026-02-27_validation.nc"
 AWS_TEST_SET = DATA_DIR / "aws_database_2026-02-27_test.nc"
+
+
 
 
 
@@ -194,5 +197,44 @@ MODELS = {
         "md5_model":    "....",
         "path_scalers": MODEL_DIR / f"MRNN_AWS_cloudsignal_scalers_aws35_36_{MODEL_DATE}.pkl",
         "md5_scalers":  "....",
+    },
+}
+
+MODEL_DATE = "20260701"
+REGRESSION_MODELS = {
+    "aws31_36": {
+        "path_model":   REGRESSION_MODEL_DIR / f"regression_aws31_36_{MODEL_DATE}.pkl",
+        "path_scalers": REGRESSION_MODEL_DIR / f"regression_scaler_aws31_36_{MODEL_DATE}.pkl",
+        "path_input_std": REGRESSION_MODEL_DIR / f"regression_input_std_aws31_36_{MODEL_DATE}.pkl",
+        "path_output_std": REGRESSION_MODEL_DIR / f"regression_output_std_aws31_36_{MODEL_DATE}.pkl",
+        "path_importance": REGRESSION_MODEL_DIR / f"regression_importance_cloudy_aws31_36_{MODEL_DATE}.pkl",
+    },
+    "aws32_36": {
+        "path_model":   REGRESSION_MODEL_DIR / f"regression_aws32_36_{MODEL_DATE}.pkl",
+        "path_scalers": REGRESSION_MODEL_DIR / f"regression_scaler_aws32_36_{MODEL_DATE}.pkl",
+        "path_input_std": REGRESSION_MODEL_DIR / f"regression_input_std_aws32_36_{MODEL_DATE}.pkl",
+        "path_output_std": REGRESSION_MODEL_DIR / f"regression_output_std_aws32_36_{MODEL_DATE}.pkl",
+        "path_importance": REGRESSION_MODEL_DIR / f"regression_importance_cloudy_aws32_36_{MODEL_DATE}.pkl",
+    },
+    "aws33_36": {
+        "path_model":   REGRESSION_MODEL_DIR / f"regression_aws33_36_{MODEL_DATE}.pkl",
+        "path_scalers": REGRESSION_MODEL_DIR / f"regression_scaler_aws33_36_{MODEL_DATE}.pkl",
+        "path_input_std": REGRESSION_MODEL_DIR / f"regression_input_std_aws33_36_{MODEL_DATE}.pkl",
+        "path_output_std": REGRESSION_MODEL_DIR / f"regression_output_std_aws33_36_{MODEL_DATE}.pkl",
+        "path_importance": REGRESSION_MODEL_DIR / f"regression_importance_cloudy_aws33_36_{MODEL_DATE}.pkl",
+    },
+    "aws34_36": {
+        "path_model":   REGRESSION_MODEL_DIR / f"regression_aws34_36_{MODEL_DATE}.pkl",
+        "path_scalers": REGRESSION_MODEL_DIR / f"regression_scaler_aws34_36_{MODEL_DATE}.pkl",
+        "path_input_std": REGRESSION_MODEL_DIR / f"regression_input_std_aws34_36_{MODEL_DATE}.pkl",
+        "path_output_std": REGRESSION_MODEL_DIR / f"regression_output_std_aws34_36_{MODEL_DATE}.pkl",
+        "path_importance": REGRESSION_MODEL_DIR / f"regression_importance_cloudy_aws34_36_{MODEL_DATE}.pkl",
+    },
+    "aws35_36": {
+        "path_model":   REGRESSION_MODEL_DIR / f"regression_aws35_36_{MODEL_DATE}.pkl",
+        "path_scalers": REGRESSION_MODEL_DIR / f"regression_scaler_aws35_36_{MODEL_DATE}.pkl",
+        "path_input_std": REGRESSION_MODEL_DIR / f"regression_input_std_aws35_36_{MODEL_DATE}.pkl",
+        "path_output_std": REGRESSION_MODEL_DIR / f"regression_output_std_aws35_36_{MODEL_DATE}.pkl",
+        "path_importance": REGRESSION_MODEL_DIR / f"regression_importance_cloudy_aws35_36_{MODEL_DATE}.pkl",
     },
 }

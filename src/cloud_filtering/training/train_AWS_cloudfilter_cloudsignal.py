@@ -22,7 +22,6 @@ from toolbox import utils
 
 np.random.seed(0)
 AWS_channel_noise = np.array([0.6, 0.7, 0.7, 1, 1, 1.3, 1.7, 1.4, 1.2, 1])
-# AWS_channel_noise = np.zeros(10)
 
 n_channels = 11
 
@@ -30,8 +29,7 @@ n_channels = 11
 data_directory = "/cephyr/users/maye/Vera/data/AWS/"
 train_data_path = data_directory + "aws_train_dataset_new_120825.pkl"
 val_data_path = data_directory + "aws_validate_dataset_new_120825.pkl"
-# training_data = utils.load_processed_data(train_data_path)
-# validation_data = utils.load_processed_data(val_data_path)
+
 with open(train_data_path, "rb") as f:
     training_data = pickle.load(f)
 with open(val_data_path, "rb") as f:
@@ -119,20 +117,7 @@ mrnn = MRNN(losses=losses, model=model)
 
 # train the model
 n_epochs = 10
-"""
-optimizer = torch.optim.SGD(mrnn.model.parameters(), lr=0.1, momentum=0.5)
-scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, n_epochs)
-mrnn.train(
-    training_loader,
-    validation_loader,
-    optimizer=optimizer,
-    scheduler=scheduler,
-    adversarial_training=0.05,
-    n_epochs=10,
-    device="cpu",
-    sigma_noise=AWS_channel_noise,
-)
-"""
+
 optimizer = torch.optim.SGD(mrnn.model.parameters(), lr=0.01, momentum=0.5)
 scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, n_epochs)
 mrnn.train(
@@ -159,33 +144,7 @@ mrnn.train(
     device="cpu",
     sigma_noise=AWS_channel_noise,
 )
-"""
-optimizer = torch.optim.SGD(mrnn.model.parameters(), lr=0.0001, momentum=0.5)
-scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, n_epochs)
-mrnn.train(
-    training_loader,
-    validation_loader,
-    optimizer=optimizer,
-    scheduler=scheduler,
-    adversarial_training=0.05,
-    n_epochs=n_epochs,
-    device="cpu",
-    sigma_noise=AWS_channel_noise,
-)
 
-optimizer = torch.optim.SGD(mrnn.model.parameters(), lr=0.00001, momentum=0.5)
-scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, n_epochs)
-mrnn.train(
-    training_loader,
-    validation_loader,
-    optimizer=optimizer,
-    scheduler=scheduler,
-    adversarial_training=0.05,
-    n_epochs=n_epochs,
-    device="cpu",
-    sigma_noise=AWS_channel_noise,
-)
-"""
 model_path = "/cephyr/users/maye/Vera/data/models/MRNN_AWS_cloudfiltermodel_cloudsignal_smallmodel.pt"
 
 torch.save(mrnn.model.state_dict(), model_path)
