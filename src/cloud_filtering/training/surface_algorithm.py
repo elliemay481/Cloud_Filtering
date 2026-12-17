@@ -67,12 +67,9 @@ def deep_convection_mask(lat, Ta):
         & (Ta[42] < 220)
         & (Ta[43] < 220)
         & (Ta[44] < 220)
-        & (Ta_3533 >= Ta_3534 - eps)
+        & (Ta_3533 >= Ta_3534 - eps)   # as in Hong
         & (Ta_3534 >= Ta_3433 - eps)
         & (Ta_3433 >= -eps)
-        & ((np.abs(Ta[33] - Ta[34]) - np.abs(Ta[44] - Ta[43])) > -eps)
-        #& ((Ta[33] - Ta[34]) < 0)
-        & ((Ta[44] - Ta[43]) < 0)
     )
 
     return condition_dc
@@ -392,7 +389,9 @@ def surface_mask_simulations(ds):
         #   (False | True)  -> True
         #   (True  | True)  -> True
 
+
     for ch in group3_channels:
         mask_all[ch] = mask_all[ch] & ~cond_dc
+    print(np.sum(cond_dc))
 
     return mask_all
