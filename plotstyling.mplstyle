@@ -10,7 +10,7 @@ lines.markersize: 10
 
 ### MARKERS
 scatter.marker: o         # The default marker type for scatter plots.
-scatter.edgecolors: none  # The default edge colors for scatter plots.
+scatter.edgecolors: black  # The default edge colors for scatter plots.
 
 ### LEGEND
 legend.fontsize: 18
